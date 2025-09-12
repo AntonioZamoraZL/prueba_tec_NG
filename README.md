@@ -50,9 +50,6 @@ PORT=3000
 Utiliza 
 
    ```bash
-   npx sequelize init
-   ```
-   ```bash
    npm run migrate
    ```
    ```bash
@@ -80,7 +77,6 @@ Respuesta:
   {
     "id": 1,
     "nombre": "Juan",
-    "email": "juan@ejemplo.com"
   }
 ]
 ```
