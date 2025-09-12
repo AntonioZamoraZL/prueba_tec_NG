@@ -50,6 +50,9 @@ PORT=3000
 Utiliza 
 
    ```bash
+    npm install --save-dev sequelize-cli
+   ```
+   ```bash
    npm run migrate
    ```
    ```bash
@@ -87,7 +90,6 @@ Respuesta:
 - `npm run dev` — Inicia el servidor en modo desarrollo
 
 ---
-npm install --save-dev sequelize-cli
 ## Notas adicionales
 - Asegúrate de tener Node.js, npm y una base de datos SQL (PostgreSQL) instalados.
 - Los modelos y controladores se encuentran en `src/models/` y `src/controllers/` respectivamente.
