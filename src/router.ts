@@ -1,26 +1,18 @@
-import {Router} from 'express'
+import { Router } from "express"
+import { UserController }  from "./controllers/UserControllers"
+import { auth, isAdmin } from "./middlewares/middleware"
 
-const router = Router()
-//Rutes
+const router = Router();
 
-router.get('/', (req, res) =>{
-    res.json('desde get')
-})
+// Rutas públicas
+router.post("/login", UserController.login)
 
-router.post('/', (req, res) =>{
-    res.json('desde post')
-})
+// Rutas protegidas
+router.post("/login", UserController.login)
+router.post("/users", auth, isAdmin, UserController.create)
+router.get("/users", auth, isAdmin, UserController.getAll)
+router.get("/users/:id", auth, isAdmin, UserController.getById)
+router.put("/users/:id", auth, isAdmin, UserController.update)
+router.delete("/users/:id", auth, isAdmin, UserController.delete)
 
-router.put('/', (req, res) =>{
-    res.json('desde put')
-})
-
-router.patch('/', (req, res) =>{
-    res.json('desde patch')
-})
-
-router.delete('/', (req, res) =>{
-    res.json('desde delete')
-})
-
-export default router
+export default router;

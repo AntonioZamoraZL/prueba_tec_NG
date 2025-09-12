@@ -1,26 +1,28 @@
-import { Table, Column, Model, DataType,Default } from "sequelize-typescript";
-import { EnumType } from "typescript";
+import { Table, Column, Model, DataType } from "sequelize-typescript"
 
 @Table({
-    tableName:'users'
+    tableName: 'users'
 })
-
-class User extends Model{
+class User extends Model<User> {
     @Column({
-        type:DataType.STRING,
+        type: DataType.STRING,
         allowNull: false,
         unique: true,
     })
-    name:string
+    name!: string
+
     @Column({
-        type:DataType.STRING,
+        type: DataType.STRING,
         allowNull: false,
     })
-    password:string
+    password!: string
+
     @Column({
-        type:DataType.ENUM("admin", "coordinator"),
+        type: DataType.ENUM("admin", "coordinator"),
+        allowNull: false,
         defaultValue: "coordinator",
     })
-    role:EnumType
+    role!: string
 }
+
 export default User

@@ -1,6 +1,7 @@
-import  Express  from "express";
-import router from "./router";
-import db from "./config/db";
+import  Express  from "express"
+import cors from "cors"
+import router from "./router"
+import db from "./config/db"
 
 //Concetar BD
 async function connectDB() {
@@ -16,7 +17,9 @@ async function connectDB() {
 }
 connectDB();
 const server = Express()
-
-server.use('/api/users', router)
+server.use(cors())
+server.use(Express.json())
+server.use(Express.urlencoded({ extended: true }))
+server.use('/api', router)
 
 export default server
